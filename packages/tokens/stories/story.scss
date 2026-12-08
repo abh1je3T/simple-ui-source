@@ -1,5 +1,4 @@
-@use "../dist/mixins.scss" as *;
-@use "../dist/tokens.css";
+@use "../src/mixins/flex" as *;
 
 .colors-grid {
   display: grid;
