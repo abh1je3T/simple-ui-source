@@ -1,0 +1,205 @@
+.sui-article-template {
+  --sui-article-max-width: 760px;
+  --sui-article-column-gap: 32px;
+  --sui-article-column-min-width: 18em;
+  --sui-article-gutter: 20px;
+  --sui-article-gap: 32px;
+  --sui-article-sticky-top: 24px;
+
+  // Breakpoints follow the template's own width, so it also works inside app shells.
+  container-type: inline-size;
+  width: 100%;
+  min-height: 100%;
+
+  color: var(--foreground, inherit);
+  background: var(--background, transparent);
+}
+
+.sui-article-template__belt {
+  // Column lines for main; adjusted below when a sidebar is missing.
+  --_main-start: 4;
+  --_main-end: -4;
+
+  width: min(calc(100% - (2 * var(--sui-article-gutter))), 1440px);
+  margin-inline: auto;
+
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--sui-article-gap);
+  align-items: start;
+
+  &:not(:has(> .sui-article-template__left-sidebar)) {
+    --_main-start: 1;
+  }
+
+  &:not(:has(> .sui-article-template__right-sidebar)) {
+    --_main-end: -1;
+  }
+
+  > * {
+    min-width: 0;
+  }
+}
+
+/* --------------------------------
+ * Header / Footer
+ * -------------------------------- */
+
+.sui-article-template__header,
+.sui-article-template__footer {
+  grid-column: var(--_main-start) / var(--_main-end);
+}
+
+.sui-article-template__header--full,
+.sui-article-template__footer--full {
+  grid-column: 1 / -1;
+}
+
+.sui-article-template__header {
+  grid-row: 1;
+  margin-bottom: 32px;
+}
+
+.sui-article-template__footer {
+  grid-row: 3;
+  margin-top: 48px;
+}
+
+.sui-article-template__reading-width {
+  width: min(100%, var(--sui-article-max-width));
+  margin-inline: auto;
+}
+
+/* --------------------------------
+ * Sidebars
+ * -------------------------------- */
+
+.sui-article-template__left-sidebar,
+.sui-article-template__right-sidebar {
+  grid-row: 2;
+  position: sticky;
+  top: var(--sui-article-sticky-top);
+  max-height: calc(100vh - (2 * var(--sui-article-sticky-top)));
+  overflow-y: auto;
+}
+
+.sui-article-template__left-sidebar {
+  grid-column: 1 / span 3;
+}
+
+.sui-article-template__right-sidebar {
+  grid-column: span 3 / -1;
+}
+
+/* --------------------------------
+ * Main
+ * -------------------------------- */
+
+.sui-article-template__main {
+  grid-row: 2;
+  grid-column: var(--_main-start) / var(--_main-end);
+}
+
+.sui-article-template__main-content {
+  width: min(100%, var(--sui-article-max-width));
+  margin-inline: auto;
+
+  // Newspaper layout: up to N columns, but never narrower than the min width.
+  column-count: var(--sui-article-columns, 1);
+  column-width: var(--sui-article-column-min-width);
+  column-gap: var(--sui-article-column-gap);
+}
+
+.sui-article-template[data-columns="2"] {
+  --sui-article-columns: 2;
+}
+
+.sui-article-template[data-columns="3"] {
+  --sui-article-columns: 3;
+}
+
+// Multi-column bodies use the full main track instead of the reading width.
+.sui-article-template:is([data-columns="2"], [data-columns="3"]) .sui-article-template__main-content {
+  width: 100%;
+}
+
+.sui-article-template__main-content {
+  > :is(h1, h2, h3, h4, h5, h6) {
+    break-inside: avoid;
+    break-after: avoid;
+  }
+
+  > :is(figure, blockquote, img, pre, table) {
+    break-inside: avoid;
+  }
+
+  > p {
+    orphans: 3;
+    widows: 3;
+  }
+}
+
+/* --------------------------------
+ * Tablet
+ * -------------------------------- */
+
+@container (max-width: 1023px) {
+  .sui-article-template__belt {
+    --_main-start: 3;
+    --_main-end: -3;
+
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    --sui-article-gap: 24px;
+  }
+
+  .sui-article-template__left-sidebar {
+    grid-column: 1 / span 2;
+  }
+
+  .sui-article-template__right-sidebar {
+    grid-column: span 2 / -1;
+  }
+}
+
+/* --------------------------------
+ * Small tablet / mobile: single stacked column
+ * -------------------------------- */
+
+@container (max-width: 767px) {
+  .sui-article-template__belt {
+    grid-template-columns: minmax(0, 1fr);
+    --sui-article-gap: 20px;
+
+    > * {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+  }
+
+  .sui-article-template__left-sidebar,
+  .sui-article-template__right-sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .sui-article-template__main-content {
+    column-count: 1;
+  }
+}
+
+@container (max-width: 479px) {
+  // Set on the belt: a container query can't restyle the container element itself.
+  .sui-article-template__belt {
+    --sui-article-gap: 16px;
+    --sui-article-gutter: 16px;
+  }
+
+  .sui-article-template__header {
+    margin-bottom: 24px;
+  }
+
+  .sui-article-template__footer {
+    margin-top: 32px;
+  }
+}

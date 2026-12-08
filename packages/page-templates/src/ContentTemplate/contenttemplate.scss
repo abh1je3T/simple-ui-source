@@ -1,0 +1,81 @@
+// .sui-content-template {
+//   --sui-content-template-content: 720px;
+//   --sui-content-template-wide: 1440px;
+//   --sui-content-template-gutter: var(--layout-spacing-md, 16px);
+
+//   display: grid;
+//   grid-template-columns:
+//     [full-start] minmax(var(--sui-content-template-gutter), 1fr)
+//     [wide-start] minmax(0, calc((var(--sui-content-template-wide) - var(--sui-content-template-content)) / 2))
+//     [content-start] min(var(--sui-content-template-content), 100% - 2 * var(--sui-content-template-gutter))
+//     [content-end] minmax(0, calc((var(--sui-content-template-wide) - var(--sui-content-template-content)) / 2))
+//     [wide-end] minmax(var(--sui-content-template-gutter), 1fr)
+//     [full-end];
+
+//   // Unwrapped children default to the content column.
+//   > * {
+//     grid-column: content;
+//   }
+
+//   > .sui-content-template__wide {
+//     grid-column: wide;
+//   }
+
+//   > .sui-content-template__full {
+//     grid-column: full;
+//   }
+// }
+
+
+.sui-content-template-wrapper {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.sui-content-template {
+  --sui-content-template-max-width: 1440px;
+  --sui-content-template-wide-width: 80cqw;
+  --sui-content-template-gutter: var(--layout-spacing-md, 16px);
+  --sui-content-template-gap: var(--layout-spacing-md, 16px);
+
+  width: min(
+    calc(100% - (2 * var(--sui-content-template-gutter))),
+    var(--sui-content-template-max-width)
+  );
+  margin-inline: auto;
+
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--sui-content-template-gap);
+
+  > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+    // Slots set an explicit width, so padding/borders must not add to it.
+    box-sizing: border-box;
+  }
+
+  /* Wide: at least the content width, grows to 80% of the wrapper */
+  > .sui-content-template__wide {
+    grid-column: 1 / -1;
+
+    --_wide-width: max(
+      100%,
+      min(
+        var(--sui-content-template-wide-width),
+        100cqw - (2 * var(--sui-content-template-gutter))
+      )
+    );
+
+    width: var(--_wide-width);
+    margin-inline: calc((100% - var(--_wide-width)) / 2);
+  }
+
+  /* Full: full width of the wrapper */
+  > .sui-content-template__full {
+    grid-column: 1 / -1;
+
+    width: 100cqw;
+    margin-inline: calc(50% - 50cqw);
+  }
+}

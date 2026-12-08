@@ -1,0 +1,219 @@
+.sui-blog-template {
+  --sui-blog-template-max-width: 1440px;
+  --sui-blog-template-gutter: 20px;
+  --sui-blog-template-gap: 32px;
+
+  container: sui-blog-template / inline-size;
+  width: min(
+    calc(100% - (2 * var(--sui-blog-template-gutter))),
+    var(--sui-blog-template-max-width)
+  );
+
+  margin-inline: auto;
+}
+
+/* --------------------------------
+ * Header
+ * -------------------------------- */
+
+.sui-blog-template__header {
+  width: 100%;
+  margin-bottom: 64px;
+}
+
+/* --------------------------------
+ * Featured
+ * -------------------------------- */
+
+.sui-blog-template__featured {
+  display: flow-root;
+  width: 100%;
+  margin-bottom: 48px;
+}
+
+/* --------------------------------
+ * Featured Media
+ * -------------------------------- */
+
+.sui-blog-template__media {
+  float: left;
+  min-width: 0;
+  width: min(50%, 680px);
+  margin: 0 var(--sui-blog-template-gap) 16px 0;
+  overflow: hidden;
+}
+
+.sui-blog-template__featured[data-media-position="after"] .sui-blog-template__media {
+  float: right;
+  margin: 0 0 16px var(--sui-blog-template-gap);
+}
+
+.sui-blog-template__media > img,
+.sui-blog-template__media > picture,
+.sui-blog-template__media > video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* --------------------------------
+ * Content
+ * -------------------------------- */
+
+.sui-blog-template__content {
+  display: contents;
+  min-width: 0;
+}
+
+/*
+ * Content alignment
+ */
+
+.sui-blog-template__content[data-align="left"] {
+  text-align: left;
+}
+
+.sui-blog-template__content[data-align="center"] {
+  text-align: center;
+}
+
+.sui-blog-template__content[data-align="right"] {
+  text-align: right;
+}
+
+/* --------------------------------
+ * Filters
+ * -------------------------------- */
+
+.sui-blog-template__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 8px;
+
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+/* --------------------------------
+ * List
+ * -------------------------------- */
+
+.sui-blog-template__list {
+  display: grid;
+
+  grid-template-columns: repeat(
+    var(--sui-blog-template-columns, 3),
+    minmax(0, 1fr)
+  );
+
+  gap: var(--sui-blog-template-gap);
+
+  width: 100%;
+}
+
+/* --------------------------------
+ * List columns
+ * -------------------------------- */
+
+.sui-blog-template__list[data-columns="1"] {
+  --sui-blog-template-columns: 1;
+}
+
+.sui-blog-template__list[data-columns="2"] {
+  --sui-blog-template-columns: 2;
+}
+
+.sui-blog-template__list[data-columns="3"] {
+  --sui-blog-template-columns: 3;
+}
+
+.sui-blog-template__list[data-columns="4"] {
+  --sui-blog-template-columns: 4;
+}
+
+/* --------------------------------
+ * Tablet
+ * -------------------------------- */
+
+@media (max-width: 1023px) {
+  .sui-blog-template {
+    --sui-blog-template-gap: 24px;
+  }
+
+  /*
+   * Featured remains two columns on tablet.
+   */
+
+  /*
+   * Four-card desktop layout becomes two columns.
+   */
+
+  .sui-blog-template__list[data-columns="4"] {
+    --sui-blog-template-columns: 2;
+  }
+
+  .sui-blog-template__list[data-columns="3"] {
+    --sui-blog-template-columns: 2;
+  }
+}
+
+/* --------------------------------
+ * Small tablet / Mobile
+ * -------------------------------- */
+
+@media (max-width: 767px) {
+  .sui-blog-template {
+    --sui-blog-template-gutter: 16px;
+    --sui-blog-template-gap: 20px;
+  }
+
+  /*
+   * Every list becomes one column.
+   */
+
+  .sui-blog-template__list[data-columns="2"],
+  .sui-blog-template__list[data-columns="3"],
+  .sui-blog-template__list[data-columns="4"] {
+    --sui-blog-template-columns: 1;
+  }
+
+  .sui-blog-template__header {
+    margin-bottom: 40px;
+  }
+
+  .sui-blog-template__featured {
+    margin-bottom: 32px;
+  }
+}
+
+@container sui-blog-template (max-width: 767px) {
+  .sui-blog-template__featured {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sui-blog-template__media,
+  .sui-blog-template__featured[data-media-position="after"] .sui-blog-template__media {
+    float: none;
+    order: 1;
+    width: 100%;
+    margin: 0 0 var(--sui-blog-template-gap);
+  }
+
+  .sui-blog-template__content {
+    display: block;
+    order: 2;
+  }
+}
+
+/* --------------------------------
+ * Very small screens
+ * -------------------------------- */
+
+@media (max-width: 479px) {
+  .sui-blog-template__filters {
+    margin-bottom: 32px;
+  }
+}

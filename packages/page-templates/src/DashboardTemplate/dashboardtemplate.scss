@@ -1,0 +1,179 @@
+.sui-dashboard-template {
+  --sui-dashboard-sidebar-width: 200px;
+  --sui-dashboard-aside-width: 200px;
+  --sui-dashboard-content-columns: 12;
+  --sui-dashboard-gap: var(--layout-spacing-lg, 24px);
+  --sui-dashboard-padding: var(--layout-spacing-lg, 24px);
+
+  display: grid;
+
+  grid-template-columns:
+    var(--sui-dashboard-sidebar-width)
+    minmax(0, 1fr)
+    var(--sui-dashboard-aside-width);
+
+  grid-template-areas: "sidebar main aside";
+
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* --------------------------------
+ * Sidebar
+ * -------------------------------- */
+
+.sui-dashboard-template__sidebar {
+  grid-area: sidebar;
+  position: sticky;
+  top: 0;
+
+  height: 100vh;
+  overflow-y: auto;
+
+  min-width: 0;
+}
+
+/* --------------------------------
+ * Main
+ * -------------------------------- */
+
+.sui-dashboard-template__main {
+  grid-area: main;
+  min-width: 0;
+  min-height: 100vh;
+}
+
+/* --------------------------------
+ * Header
+ * -------------------------------- */
+
+.sui-dashboard-template__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 64px;
+
+  padding-inline: var(--sui-dashboard-padding);
+}
+
+/* --------------------------------
+ * Content
+ * -------------------------------- */
+
+.sui-dashboard-template__content {
+  min-width: 0;
+
+  display: grid;
+  grid-template-columns: repeat(var(--sui-dashboard-content-columns), minmax(0, 1fr));
+  padding: var(--sui-dashboard-padding);
+
+  > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+}
+
+/* --------------------------------
+ * Aside
+ * -------------------------------- */
+
+.sui-dashboard-template__aside {
+  grid-area: aside;
+  position: sticky;
+  top: 0;
+
+  height: 100vh;
+  overflow-y: auto;
+
+  min-width: 0;
+
+  padding: var(--sui-dashboard-padding);
+}
+
+/* --------------------------------
+ * Without Aside
+ *
+ * Allows the main workspace to occupy
+ * the remaining space naturally.
+ * -------------------------------- */
+
+.sui-dashboard-template > .sui-dashboard-template__main:last-child {
+  grid-column: 2 / -1;
+}
+
+/* --------------------------------
+ * Tablet
+ * -------------------------------- */
+
+@media (max-width: 1199px) {
+  .sui-dashboard-template {
+    --sui-dashboard-gap: var(--layout-spacing-md, 16px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .sui-dashboard-template {
+    --sui-dashboard-content-columns: 8;
+  }
+}
+
+/* --------------------------------
+ * Small tablet
+ * -------------------------------- */
+
+@media (max-width: 767px) {
+  .sui-dashboard-template {
+    --sui-dashboard-content-columns: 4;
+    --sui-dashboard-gap: var(--layout-spacing-md, 16px);
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      "sidebar sidebar sidebar sidebar"
+      "main main main main"
+      "aside aside aside aside";
+    min-height: 100vh;
+  }
+
+  .sui-dashboard-template__sidebar {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .sui-dashboard-template__main {
+    min-height: auto;
+  }
+
+  .sui-dashboard-template > .sui-dashboard-template__main:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .sui-dashboard-template__header {
+    min-height: 56px;
+
+    padding-inline: var(--layout-spacing-md, 16px);
+  }
+
+  .sui-dashboard-template__content {
+    padding: var(--layout-spacing-md, 16px);
+  }
+
+  .sui-dashboard-template__aside {
+    position: static;
+    height: auto;
+    padding: var(--layout-spacing-md, 16px);
+  }
+}
+
+@media (max-width: 389px) {
+  .sui-dashboard-template {
+    --sui-dashboard-content-columns: 2;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "sidebar sidebar"
+      "main main"
+      "aside aside";
+  }
+}
